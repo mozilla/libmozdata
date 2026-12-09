@@ -715,7 +715,7 @@ class PhabricatorAPI(object):
             )
             commits = diffs[0]["attachments"]["commits"].get("commits", [])
             query_diffs = self.request("differential.querydiffs", ids=[diff["id"]])
-            properties = query_diffs.get(str(diff["id"]), {}).get("properties", {})
+            properties = query_diffs.get(str(diff["id"]), {}).get("properties") or {}
             local_commits = properties.get("local:commits") or {}
             if not local_commits:
                 logger.warn("Diff %s has no local:commits property", diff["id"])
